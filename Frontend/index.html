@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexusHub - A premium social media platform to connect, share, and discover.">
+  <title>NexusHub — Social Media Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ═══════════════════════ AUTH SCREEN ═══════════════════════ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="url(#grad1)" stroke-width="3"/>
+            <path d="M16 20 C16 14 24 10 24 18 C24 10 32 14 32 20 C32 28 24 34 24 34 C24 34 16 28 16 20Z" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-name">NexusHub</h1>
+        <p class="brand-tagline">Connect. Share. Discover.</p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <h2>Welcome back</h2>
+        <p class="auth-subtitle">Sign in to your account</p>
+        <div class="input-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button id="btn-login" class="btn-primary" onclick="login()">Sign In</button>
+        <p class="auth-switch">
+          Don't have an account? <a href="#" id="show-register" onclick="toggleAuth(event)">Create one</a>
+        </p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form hidden">
+        <h2>Create account</h2>
+        <p class="auth-subtitle">Join NexusHub today</p>
+        <div class="input-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="johndoe" autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label for="reg-displayname">Display Name</label>
+          <input type="text" id="reg-displayname" placeholder="John Doe">
+        </div>
+        <div class="input-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="input-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min 6 characters" autocomplete="new-password">
+        </div>
+        <button id="btn-register" class="btn-primary" onclick="register()">Create Account</button>
+        <p class="auth-switch">
+          Already have an account? <a href="#" id="show-login" onclick="toggleAuth(event)">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
+  <div id="app-screen" class="app-screen hidden">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand" onclick="navigate('feed')">
+          <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+            <circle cx="24" cy="24" r="22" stroke="url(#grad2)" stroke-width="3"/>
+            <path d="M16 20 C16 14 24 10 24 18 C24 10 32 14 32 20 C32 28 24 34 24 34 C24 34 16 28 16 20Z" fill="url(#grad2)"/>
+            <defs>
+              <linearGradient id="grad2" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>NexusHub</span>
+        </div>
+
+        <div class="nav-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search people..." oninput="handleSearch(event)">
+          <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" id="nav-feed" onclick="navigate('feed')" title="Feed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </button>
+          <button class="nav-btn" id="nav-explore" onclick="navigate('explore')" title="Explore">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
+          </button>
+          <button class="nav-btn" id="nav-profile" onclick="navigate('profile')" title="My Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <div class="nav-user-menu" id="user-menu-toggle" onclick="toggleUserMenu()">
+            <div class="nav-avatar" id="nav-avatar">U</div>
+            <div id="user-dropdown" class="user-dropdown hidden">
+              <div class="dropdown-header">
+                <span id="dropdown-username" class="dropdown-name"></span>
+                <span id="dropdown-email" class="dropdown-email"></span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button onclick="navigate('profile')" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                My Profile
+              </button>
+              <button onclick="navigate('settings')" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                Edit Profile
+              </button>
+              <div class="dropdown-divider"></div>
+              <button onclick="logout()" class="dropdown-item dropdown-item-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <!-- ════════ FEED VIEW ════════ -->
+        <div id="view-feed" class="view active-view">
+          <div class="feed-layout">
+            <div class="feed-main">
+              <!-- Compose Card -->
+              <div class="compose-card glass-card">
+                <div class="compose-header">
+                  <div class="compose-avatar" id="compose-avatar">U</div>
+                  <textarea id="post-text" placeholder="What's on your mind?" rows="3"></textarea>
+                </div>
+                <div class="compose-actions">
+                  <span class="char-count" id="char-count">0/500</span>
+                  <button class="btn-post" id="btn-create-post" onclick="createPost()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+                    Post
+                  </button>
+                </div>
+              </div>
+              <div id="feed-posts" class="posts-container">
+                <div class="loading-spinner"><div class="spinner"></div></div>
+              </div>
+            </div>
+            <aside class="feed-sidebar" id="feed-sidebar">
+              <div class="sidebar-card glass-card">
+                <h3 class="sidebar-title">Suggested for you</h3>
+                <div id="suggestions-list" class="suggestions-list"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- ════════ EXPLORE VIEW ════════ -->
+        <div id="view-explore" class="view">
+          <h2 class="view-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
+            Explore
+          </h2>
+          <div id="explore-posts" class="posts-container">
+            <div class="loading-spinner"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- ════════ PROFILE VIEW ════════ -->
+        <div id="view-profile" class="view">
+          <div class="profile-container">
+            <div class="profile-header glass-card" id="profile-header">
+              <div class="profile-cover"><div class="profile-cover-gradient"></div></div>
+              <div class="profile-info">
+                <div class="profile-avatar-wrap">
+                  <div class="profile-avatar" id="profile-avatar">U</div>
+                </div>
+                <div class="profile-details">
+                  <h2 id="profile-displayname" class="profile-name"></h2>
+                  <p id="profile-username" class="profile-handle"></p>
+                  <p id="profile-bio" class="profile-bio"></p>
+                  <p id="profile-joined" class="profile-joined"></p>
+                </div>
+                <div class="profile-action" id="profile-action-btn"></div>
+              </div>
+              <div class="profile-stats" id="profile-stats"></div>
+            </div>
+            <div id="profile-posts" class="posts-container">
+              <div class="loading-spinner"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════ SETTINGS VIEW ════════ -->
+        <div id="view-settings" class="view">
+          <div class="settings-container glass-card">
+            <h2 class="view-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Edit Profile
+            </h2>
+            <div class="settings-form">
+              <div class="input-group">
+                <label for="edit-displayname">Display Name</label>
+                <input type="text" id="edit-displayname" placeholder="Your display name">
+              </div>
+              <div class="input-group">
+                <label for="edit-bio">Bio</label>
+                <textarea id="edit-bio" placeholder="Tell people about yourself..." rows="4"></textarea>
+              </div>
+              <div class="input-group">
+                <label for="edit-avatar">Avatar URL</label>
+                <input type="text" id="edit-avatar" placeholder="https://example.com/avatar.jpg">
+              </div>
+              <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <button class="mobile-nav-btn active" id="mob-feed" onclick="navigate('feed')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        <span>Feed</span>
+      </button>
+      <button class="mobile-nav-btn" id="mob-explore" onclick="navigate('explore')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="mobile-nav-btn" id="mob-profile" onclick="navigate('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
